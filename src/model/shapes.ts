@@ -1,3 +1,5 @@
+type ShapeType = 'circle' | 'square' | 'rectangle' | 'triangle';
+
 interface Drawable {
   draw(ctx: CanvasRenderingContext2D): void;
 }
@@ -7,105 +9,89 @@ type Point = {
   y: number;
 };
 
-class Shape {
-  name: string = '';
+export abstract class Shape implements Drawable {
+  name: ShapeType;
   color: string = 'white';
   coord: Point;
 
-  constructor(coord: Point) {
-    // this.name = name;
+  constructor(coord: Point, name: ShapeType, color: string = 'white') {
     this.coord = coord;
+    this.name = name;
+    this.color = color;
   }
+
+  draw(ctx: CanvasRenderingContext2D): void {
+    ctx.beginPath();
+    this.drawPath(ctx);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+
+  abstract drawPath(ctx: CanvasRenderingContext2D): void;
 }
 
-class Circle extends Shape implements Drawable {
+class Circle extends Shape {
   radius: number;
 
   constructor(coord: Point, radius: number, color?: string) {
-    super(coord);
-    this.name = 'circle';
+    super(coord, 'circle', color);
     this.radius = radius;
-    if (color) this.color = color;
   }
 
-  draw(ctx: CanvasRenderingContext2D): void {
-    ctx.beginPath();
+  drawPath(ctx: CanvasRenderingContext2D): void {
     ctx.arc(this.coord.x, this.coord.y, this.radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.closePath();
-    ctx.fillStyle = this.color;
-    ctx.fill();
   }
 }
 
-class Square extends Shape implements Drawable {
+class Square extends Shape {
   sideLength: number;
 
   constructor(coord: Point, sideLength: number, color?: string) {
-    super(coord);
-    this.name = 'square';
+    super(coord, 'square', color);
     this.sideLength = sideLength;
-    if (color) this.color = color;
   }
 
-  draw(ctx: CanvasRenderingContext2D): void {
-    ctx.beginPath();
+  drawPath(ctx: CanvasRenderingContext2D): void {
     ctx.rect(this.coord.x, this.coord.y, this.sideLength, this.sideLength);
-    ctx.stroke();
-    ctx.closePath();
-    ctx.fillStyle = this.color;
-    ctx.fill();
   }
 }
 
-class Rectangle extends Shape implements Drawable {
+class Rectangle extends Shape {
   length: number;
   width: number;
 
   constructor(coord: Point, length: number, width: number, color?: string) {
-    super(coord);
-    this.name = 'rectangle';
+    super(coord, 'rectangle', color);
     this.length = length;
     this.width = width;
-    if (color) this.color = color;
   }
 
-  draw(ctx: CanvasRenderingContext2D): void {
-    ctx.beginPath();
+  drawPath(ctx: CanvasRenderingContext2D): void {
     ctx.rect(this.coord.x, this.coord.y, this.length, this.width);
-    ctx.stroke();
-    ctx.closePath();
-    ctx.fillStyle = this.color;
-    ctx.fill();
   }
 }
 
-class Triangle extends Shape implements Drawable {
+class Triangle extends Shape {
   sideLength: number;
 
   constructor(coord: Point, sideLength: number, color?: string) {
-    super(coord);
-    this.name = 'triangle';
+    super(coord, 'triangle', color);
     this.sideLength = sideLength;
-    if (color) this.color = color;
   }
 
-  draw(ctx: CanvasRenderingContext2D): void {
+  drawPath(ctx: CanvasRenderingContext2D): void {
     const height = (Math.sqrt(3) / 2) * this.sideLength;
 
-    ctx.beginPath();
     ctx.moveTo(this.coord.x, this.coord.y);
     ctx.lineTo(this.coord.x - this.sideLength / 2, this.coord.y + height);
     ctx.lineTo(this.coord.x + this.sideLength / 2, this.coord.y + height);
-    ctx.stroke();
-    ctx.closePath();
-    ctx.fillStyle = this.color;
-    ctx.fill();
   }
 }
 
 export class ShapeFactory {
-  static create(type: string, x: number, y: number, size: number, color?: string) {
+  static create(type: string, x: number, y: number, size: number, color?: string): Shape & Drawable {
     const pos = { x, y };
     switch (type) {
       case 'circle':
