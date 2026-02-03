@@ -42,3 +42,13 @@ button:hover {
 #shapes {
   margin-left: 8px;
 }
+
+#error-div {
+  font-size: large;
+  color: red;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}

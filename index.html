@@ -42,12 +42,17 @@
             <option value="black">Black</option>
             <option value="white">White</option>
           </select>
+
+          <input type="checkbox" name="collisions" id="collisions" />
+          <label for="collisions">Disable collisions</label>
         </div>
         <div class="buttons">
           <button id="draw-button" name="draw-button" type="submit">Draw</button>
           <button id="clear-button" name="clear-button" type="button">Clear</button>
         </div>
       </div>
+
+      <div id="error-div" class="hidden">No collisions allowed</div>
 
       <section>
         <canvas id="canvas" width="600" height="600"></canvas>
