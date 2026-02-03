@@ -9,12 +9,47 @@
   </head>
 
   <body>
-    <div>
-      <h1>Shapes</h1>
+    <div class="wrapper">
+      <div>
+        <h1>Shapes</h1>
+      </div>
+
+      <div id="window-state"></div>
+
+      <div class="controls">
+        <div class="options">
+          <label for="shapes">Choose a shape:</label>
+          <select name="shapes" id="shapes">
+            <option value="circle">Circle</option>
+            <option value="square">Square</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+          </select>
+
+          <select name="size" id="sizes">
+            <option value="15">Small</option>
+            <option value="30">Medium</option>
+            <option value="45">Large</option>
+          </select>
+
+          <select name="color" id="colors">
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+            <option value="yellow">Yellow</option>
+            <option value="purple">Purple</option>
+            <option value="orange">Orange</option>
+            <option value="black">Black</option>
+            <option value="white">White</option>
+          </select>
+        </div>
+        <button id="draw-button" name="draw-button" type="submit">Draw</button>
+      </div>
+
+      <section>
+        <canvas id="canvas" width="400" height="400"></canvas>
+      </section>
+      <script src="dist/index.js" type="module"></script>
     </div>
-    <section>
-      <canvas id="canvas" width="400" height="400"></canvas>
-    </section>
-    <script src="src/index.js" type="module"></script>
   </body>
 </html>

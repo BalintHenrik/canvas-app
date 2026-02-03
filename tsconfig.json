@@ -2,10 +2,11 @@
   "compilerOptions": {
     "target": "esnext",
     "lib": ["DOM", "ESNext"],
-    "module": "commonjs",
+    "module": "esnext",
     "moduleResolution": "node",
     "rootDir": "src",
     "outDir": "dist",
     "esModuleInterop": true
-  }
+  },
+  "include": ["src"]
 }
