@@ -55,13 +55,12 @@ const hideError = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('canvas') as HTMLCanvasElement;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
 
   const drawButton = document.getElementById('draw-button') as HTMLButtonElement;
   const clearButton = document.getElementById('clear-button') as HTMLButtonElement;
 
   drawButton.addEventListener('click', () => {
-    if (!ctx) return;
     const x = Math.random() * canvas.width;
     const y = Math.random() * canvas.height;
     drawShape(ctx, x, y);
@@ -76,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   canvas.addEventListener('click', (e: MouseEvent) => {
-    if (!ctx) return;
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
