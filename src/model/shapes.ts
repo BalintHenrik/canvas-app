@@ -12,15 +12,11 @@ type Point = {
 };
 
 export abstract class Shape implements Drawable {
-  name: ShapeType;
-  color: string = 'white';
-  coord: Point;
-
-  constructor(coord: Point, name: ShapeType, color: string = 'white') {
-    this.coord = coord;
-    this.name = name;
-    this.color = color;
-  }
+  constructor(
+    public coord: Point,
+    public name: ShapeType,
+    public color: string = 'white',
+  ) {}
 
   draw(ctx: CanvasRenderingContext2D): void {
     ctx.beginPath();
@@ -36,11 +32,12 @@ export abstract class Shape implements Drawable {
 }
 
 class Circle extends Shape {
-  radius: number;
-
-  constructor(coord: Point, radius: number, color?: string) {
+  constructor(
+    coord: Point,
+    public radius: number,
+    color?: string,
+  ) {
     super(coord, 'circle', color);
-    this.radius = radius;
   }
 
   drawPath(ctx: CanvasRenderingContext2D): void {
@@ -58,11 +55,12 @@ class Circle extends Shape {
 }
 
 class Square extends Shape {
-  sideLength: number;
-
-  constructor(coord: Point, sideLength: number, color?: string) {
+  constructor(
+    coord: Point,
+    public sideLength: number,
+    color?: string,
+  ) {
     super(coord, 'square', color);
-    this.sideLength = sideLength;
   }
 
   drawPath(ctx: CanvasRenderingContext2D): void {
@@ -80,13 +78,13 @@ class Square extends Shape {
 }
 
 class Rectangle extends Shape {
-  length: number;
-  width: number;
-
-  constructor(coord: Point, length: number, width: number, color?: string) {
+  constructor(
+    coord: Point,
+    public length: number,
+    public width: number,
+    color?: string,
+  ) {
     super(coord, 'rectangle', color);
-    this.length = length;
-    this.width = width;
   }
 
   drawPath(ctx: CanvasRenderingContext2D): void {
@@ -104,11 +102,12 @@ class Rectangle extends Shape {
 }
 
 class Triangle extends Shape {
-  sideLength: number;
-
-  constructor(coord: Point, sideLength: number, color?: string) {
+  constructor(
+    coord: Point,
+    public sideLength: number,
+    color?: string,
+  ) {
     super(coord, 'triangle', color);
-    this.sideLength = sideLength;
   }
 
   drawPath(ctx: CanvasRenderingContext2D): void {
